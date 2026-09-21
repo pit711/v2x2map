@@ -158,6 +158,8 @@ object ItsG5Decoder {
                 SpatTemParser.extractPhase(p, btpOff) else null
             val denmCause  = if (msgType == MsgType.DENM)
                 DenmParser.extractCause(p, btpOff) else null
+            val camStatus = if (msgType == MsgType.CAM)
+                CamParser.extractStatus(p, btpOff) else null
 
             return Decoded(
                 etherType   = et,
@@ -170,6 +172,7 @@ object ItsG5Decoder {
                 btpDstPort  = dstPort,
                 spatPhase   = spatPhase,
                 denmCause   = denmCause,
+                camStatus   = camStatus,
                 secured     = secured,
             )
         }
@@ -235,6 +238,7 @@ object ItsG5Decoder {
         val btpDstPort:  Int? = null,
         val spatPhase:   SpatTemParser.Phase? = null,
         val denmCause:   DenmParser.Cause? = null,
+        val camStatus:   CamParser.Status? = null,
         val secured:     Boolean? = null,  // GN Basic Header NH == 2 → IEEE 1609.2
     )
 
