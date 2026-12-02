@@ -57,5 +57,5 @@ Wire protocol as in `bridge/its_g5_bridge.py`:
   Paho runs on its own thread). For real background operation a `ForegroundService`
   would be needed — deliberately left out, because the device hangs off the USB
   socket and the screen is on while driving anyway.
-- The test frame (`DEADBEEF…`) from the ESP firmware comes through at boot — don't
-  be alarmed; it can be removed in `main/main.c` in the repo.
+- The test frame (`DEADBEEF…`) from the ESP firmware comes through at boot;
+  it can be removed in `main/main.c` in the repo.

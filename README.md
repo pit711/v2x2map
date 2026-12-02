@@ -1,6 +1,6 @@
 **V2X2MAP** is an open-source receiver and live map for **ITS-G5 / V2X** traffic — the 5.9 GHz IEEE 802.11p messages cars and roadside infrastructure send to coordinate.
 
-Plug a $20 ESP32-C5 dev board into your phone, drive somewhere with modern infrastructure, watch the CAMs, DENMs and SPATEMs roll in.
+Hardware: an ESP32-C5 dev board (about $20) connected to an Android phone.
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-support-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/711it)
@@ -17,20 +17,20 @@ Plug a $20 ESP32-C5 dev board into your phone, drive somewhere with modern infra
 
 ## Acknowledgements
 
-Big thanks to the team behind [**opentrafficmap/its-g5-receiver-firmware**](https://codeberg.org/opentrafficmap/its-g5-receiver-firmware) on Codeberg — without their foundational work this project would not exist. V2X2MAP is a fork of their firmware adapted for the Waveshare ESP32-C5-WIFI6-KIT devboard, extended with BLE streaming, the Android app, and the Windows installer.
+Thanks to the team behind [**opentrafficmap/its-g5-receiver-firmware**](https://codeberg.org/opentrafficmap/its-g5-receiver-firmware) on Codeberg. V2X2MAP is a fork of their firmware adapted for the Waveshare ESP32-C5-WIFI6-KIT devboard, extended with BLE streaming, the Android app, and the Windows installer.
 
 ---
 
-## What it is
+## Messages
 
 Modern cars and roadside units (RSUs) broadcast standardised safety messages on the dedicated 5.9 GHz V2X band:
 
-- **CAM** — Cooperative Awareness: "I'm here, going X km/h"
-- **DENM** — Decentralised Environmental Notification: "hazard ahead!"
+- **CAM** — Cooperative Awareness: position and speed
+- **DENM** — Decentralised Environmental Notification: hazard warnings
 - **SPATEM** — Signal Phase + Timing: traffic-light countdown
 - **MAPEM** — intersection geometry
 
-V2X2MAP captures these in promiscuous mode, decodes the GeoNetworking headers locally, and plots each message as a colour-coded marker on an OSM map. No cloud round-trip required — everything runs on the phone.
+V2X2MAP captures these in promiscuous mode, decodes the GeoNetworking headers locally, and plots each message as a colour-coded marker on an OSM map. Everything runs on the phone, without a cloud round-trip.
 
 ---
 
@@ -38,7 +38,7 @@ V2X2MAP captures these in promiscuous mode, decodes the GeoNetworking headers lo
 
 One **Waveshare ESP32-C5-WIFI6-KIT** dev board and any Android phone with USB-OTG or Bluetooth LE.
 
-The board supports 5.9 GHz IEEE 802.11p out of the box; the firmware drives it as a sniffer and forwards captured frames to your phone.
+The board supports 5.9 GHz IEEE 802.11p; the firmware drives it as a sniffer and forwards captured frames to your phone.
 
 <img src="docs/hardware.jpg" alt="Waveshare ESP32-C5-WIFI6-KIT dev board" width="340"/>
 
@@ -65,7 +65,7 @@ The board supports 5.9 GHz IEEE 802.11p out of the box; the firmware drives it a
 | **Offline maps** | OSMdroid tile cache up to 600 MB |
 | **PCAP recording** | One tap records to standard `.pcap`; open directly in Wireshark (link type 105 = IEEE 802.11) |
 | **Multi-broker MQTT** | One input field per broker, add/remove with + / 🗑; per-type message filter |
-| **Full i18n** | English default, German for German-locale devices — all UI, errors and notifications |
+| **i18n** | English default, German for German-locale devices — all UI, errors and notifications |
 
 ---
 
@@ -94,7 +94,7 @@ The board supports 5.9 GHz IEEE 802.11p out of the box; the firmware drives it a
 
 ## Install
 
-### Windows — one-click installer (easiest)
+### Windows installer
 
 1. Download **ITS-G5 Receiver Setup** from the [Releases page](../../releases/latest)
 2. Connect the ESP32-C5 via USB
@@ -165,7 +165,7 @@ Dashboard at `http://127.0.0.1:8080`. Default MQTT broker: `mqtts://cits1.opentr
 
 ## Support
 
-V2X2MAP is open-source and free. If it's useful to you, a small tip keeps it going:
+V2X2MAP is open-source and free. Tips:
 
 - ☕ **Ko-fi:** https://ko-fi.com/711it
 - 💸 **PayPal:** https://paypal.me/711IT
