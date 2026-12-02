@@ -183,6 +183,9 @@ class MarkerLayer(private val map: MapView, private val context: Context) {
         sb.append("lat=%.6f  lon=%.6f\n".format(lat, lon))
         f.speedMps?.takeIf { it > 0.5 }?.let { sb.append("speed=%.1f km/h\n".format(it * 3.6)) }
         f.headingDeg?.let { sb.append("hdg=%.0f°\n".format(it)) }
+        f.camStatus?.labels()?.takeIf { it.isNotEmpty() }?.let {
+            sb.append("status=${it.joinToString()}\n")
+        }
         sb.append("len=${f.len}")
         return sb.toString()
     }

@@ -70,6 +70,7 @@ class FrameReader {
                 speedMps    = d.speedMps,
                 spatPhase   = d.spatPhase,
                 denmCause   = d.denmCause,
+                camStatus   = d.camStatus,
                 secured     = d.secured,
             )
         }
