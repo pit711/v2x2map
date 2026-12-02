@@ -17,13 +17,13 @@ Hardware: an ESP32-C5 dev board (about $20) connected to an Android phone.
 
 ## Acknowledgements
 
-Thanks to the team behind [**opentrafficmap/its-g5-receiver-firmware**](https://codeberg.org/opentrafficmap/its-g5-receiver-firmware) on Codeberg. V2X2MAP is a fork of their firmware adapted for the Waveshare ESP32-C5-WIFI6-KIT devboard, extended with BLE streaming, the Android app, and the Windows installer.
+V2X2MAP is a fork of [**opentrafficmap/its-g5-receiver-firmware**](https://codeberg.org/opentrafficmap/its-g5-receiver-firmware) (Codeberg), adapted for the Waveshare ESP32-C5-WIFI6-KIT devboard, extended with BLE streaming, the Android app, and the Windows installer.
 
 ---
 
 ## Messages
 
-Modern cars and roadside units (RSUs) broadcast standardised safety messages on the dedicated 5.9 GHz V2X band:
+Cars and roadside units (RSUs) broadcast standardised safety messages on the dedicated 5.9 GHz V2X band:
 
 - **CAM** — Cooperative Awareness: position and speed
 - **DENM** — Decentralised Environmental Notification: hazard warnings
@@ -59,7 +59,7 @@ The board supports 5.9 GHz IEEE 802.11p; the firmware drives it as a sniffer and
 | **CAM markers** | One marker per vehicle, updated in-place with baked-in heading + speed label |
 | **Compass mode** | Bearing-up FAB rotates the map to keep your heading at the top |
 | **Own GPS track** | Optional blue polyline traces your route |
-| **Auto-follow** | Map pans with you; zoom stays exactly as you set it |
+| **Auto-follow** | Map pans with you; zoom stays as set |
 | **Geiger-counter mode** | Audio + haptic tick on every frame, distinct beep + buzz on DENM hazard |
 | **BLE + USB auto-reconnect** | Exponential-backoff reconnect on cable pull or BT drop — no user interaction |
 | **Offline maps** | OSMdroid tile cache up to 600 MB |
@@ -167,8 +167,8 @@ Dashboard at `http://127.0.0.1:8080`. Default MQTT broker: `mqtts://cits1.opentr
 
 V2X2MAP is open-source and free. Tips:
 
-- ☕ **Ko-fi:** https://ko-fi.com/711it
-- 💸 **PayPal:** https://paypal.me/711IT
+- **Ko-fi:** https://ko-fi.com/711it
+- **PayPal:** https://paypal.me/711IT
 
 ---
 
@@ -178,4 +178,4 @@ Receiving and forwarding ITS-G5 radio data may be subject to national telecommun
 
 Code is published under the **MIT License** — see [`LICENSE`](LICENSE).
 
-\* affiliate link (no extra cost for you)
+\* affiliate link (ad)
