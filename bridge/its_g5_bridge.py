@@ -266,10 +266,13 @@ def build_mqtt_clients(node_id: str, broker_urls: list[str], status_topic: str,
     clients = []
     for url in broker_urls:
         host, port, use_tls = _parse_broker(url)
-        safe_id = re.sub(r"[^a-zA-Z0-9-]", "-", node_id)[:20]
+        # Some brokers (e.g. cits1.opentrafficmap.org) reject client IDs
+        # containing '.', so sanitize the whole ID including the host part.
+        safe_id   = re.sub(r"[^a-zA-Z0-9-]", "-", node_id)[:20]
+        safe_host = re.sub(r"[^a-zA-Z0-9-]", "-", host)[:12]
         client = mqtt.Client(
             callback_api_version=mqtt.CallbackAPIVersion.VERSION2,
-            client_id=f"its-g5-{safe_id}-{host[:12]}",
+            client_id=f"its-g5-{safe_id}-{safe_host}",
             protocol=mqtt.MQTTv311,
         )
         client.will_set(status_topic, payload=b"offline", qos=1, retain=True)
